@@ -36,7 +36,12 @@ export function AuthProvider({ children }) {
   }, []);
 
   const login = async (email, senha) => {
-    const { token } = await api.login(email, senha);
+    const resposta = await api.login(email, senha);
+    const token = resposta && typeof resposta === 'object' ? resposta.token : null;
+    // Sem token = a chamada não chegou na API (ex.: VITE_API_URL não configurada no build)
+    if (!token) {
+      throw new Error('Resposta inválida da API: nenhum token recebido. Verifique se o front está apontando para a API (VITE_API_URL).');
+    }
     setToken(token);
     setUser(decodeToken(token));
   };
