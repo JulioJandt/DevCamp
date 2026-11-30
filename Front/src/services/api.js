@@ -1,6 +1,8 @@
 // Cliente HTTP da API DevCamp.
-// As chamadas vão para /api/... e o Vite repassa para http://localhost:3000 (ver vite.config.js).
-const BASE_URL = '/api';
+// Em produção, VITE_API_URL aponta para a API (ex.: https://devcamp-en7f.onrender.com).
+// Sem ela (desenvolvimento), as chamadas vão para /api/... e o Vite repassa para
+// http://localhost:3000 (ver vite.config.js).
+const BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
 const TOKEN_KEY = 'devcamp_token';
 
 export const getToken = () => localStorage.getItem(TOKEN_KEY);
@@ -24,7 +26,7 @@ async function request(method, path, body) {
       body: body !== undefined ? JSON.stringify(body) : undefined
     });
   } catch {
-    throw new Error('Não foi possível conectar à API. Ela está rodando em http://localhost:3000?');
+    throw new Error(`Não foi possível conectar à API (${BASE_URL}). Ela está no ar?`);
   }
 
   if (res.status === 204) return null;

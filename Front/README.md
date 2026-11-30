@@ -14,7 +14,8 @@ npm run dev
 
 Acesse `http://localhost:5173` e entre com `fallen@cs.com` / `123`.
 
-> A API não tem CORS habilitado; por isso o Vite faz proxy de `/api/*` para `http://localhost:3000/*` (ver `vite.config.js`).
+> Em desenvolvimento o Vite faz proxy de `/api/*` para `http://localhost:3000/*` (ver `vite.config.js`).
+> Em produção (Render), defina `VITE_API_URL` com a URL da API antes do build, ex.: `VITE_API_URL=https://devcamp-en7f.onrender.com`.
 
 ## Telas
 

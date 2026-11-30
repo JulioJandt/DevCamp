@@ -11,6 +11,26 @@ import { pool } from './src/config/db.js';
 const app = express();
 const port = process.env.PORT || 3000;
 
+// CORS: libera o front hospedado em outro domínio (ex.: Render).
+// CORS_ORIGIN aceita uma lista separada por vírgula; sem ela, libera qualquer origem.
+const origensPermitidas = (process.env.CORS_ORIGIN || '*').split(',').map((o) => o.trim());
+
+app.use((req, res, next) => {
+  const origem = req.headers.origin;
+  if (origensPermitidas.includes('*')) {
+    res.setHeader('Access-Control-Allow-Origin', '*');
+  } else if (origem && origensPermitidas.includes(origem)) {
+    res.setHeader('Access-Control-Allow-Origin', origem);
+    res.setHeader('Vary', 'Origin');
+  }
+  res.setHeader('Access-Control-Allow-Methods', 'GET,POST,PUT,PATCH,DELETE,OPTIONS');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+
+  // Preflight do navegador: responde antes do middleware de token
+  if (req.method === 'OPTIONS') return res.sendStatus(204);
+  next();
+});
+
 // Middleware para parse de JSON
 app.use(express.json());
 
