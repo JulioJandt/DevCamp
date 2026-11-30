@@ -1,5 +1,5 @@
 // Cliente HTTP da API DevCamp.
-// Em produção, VITE_API_URL aponta para a API (ex.: https://devcamp-en7f.onrender.com).
+// Em produção, VITE_API_URL aponta para a API (ex.: https://devcamp-api-k2wx.onrender.com).
 // Sem ela (desenvolvimento), as chamadas vão para /api/... e o Vite repassa para
 // http://localhost:3000 (ver vite.config.js).
 const BASE_URL = (import.meta.env.VITE_API_URL || '/api').replace(/\/+$/, '');
