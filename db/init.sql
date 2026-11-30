@@ -12,8 +12,7 @@ CREATE TABLE IF NOT EXISTS users (
 CREATE TABLE IF NOT EXISTS teams (
   id SERIAL PRIMARY KEY,
   nome VARCHAR(100) UNIQUE NOT NULL,
-  capitao_id INTEGER REFERENCES users(id),
-  pontos INTEGER NOT NULL DEFAULT 0
+  capitao_id INTEGER REFERENCES users(id)
 );
 
 -- Line-up ativa do time (IDs dos jogadores vinculados)
@@ -59,9 +58,9 @@ INSERT INTO users (nome, email, senha) VALUES
   ('FalleN', 'fallen@cs.com', '123'),
   ('Aspas', 'aspas@val.com', '456');
 
-INSERT INTO teams (nome, capitao_id, pontos) VALUES
-  ('FURIA', 1, 10),
-  ('LOUD', 2, 5);
+INSERT INTO teams (nome, capitao_id) VALUES
+  ('FURIA', 1),
+  ('LOUD', 2);
 
 INSERT INTO team_players (team_id, jogador_id) VALUES
   (1, 1),
