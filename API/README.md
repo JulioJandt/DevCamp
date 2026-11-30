@@ -63,7 +63,7 @@ Existe uma coleção pronta para o [Insomnia](https://insomnia.rest/) em `DevCam
 | Usuários | `GET /users`, `GET /users/:id`, `POST /users`, `PUT /users/:id`, `DELETE /users/:id` |
 | Times | `GET /teams`, `GET /teams/:id`, `POST /teams`, `PUT /teams/:id`, `DELETE /teams/:id`, `POST /teams/:id/jogadores`, `DELETE /teams/:id/jogadores/:jogadorId` |
 | Partidas | `GET /matches`, `GET /matches/:id`, `POST /matches`, `PUT /matches/:id/placar`, `DELETE /matches/:id` |
-| Torneios | `GET /tournaments`, `GET /tournaments/:id`, `POST /tournaments`, `POST /tournaments/:id/inscrever`, `PUT /tournaments/:id`, `DELETE /tournaments/:id` |
+| Torneios | `GET /tournaments`, `GET /tournaments/:id`, `GET /tournaments/:id/classificacao`, `POST /tournaments`, `POST /tournaments/:id/inscrever`, `PUT /tournaments/:id`, `DELETE /tournaments/:id` |
 | Jogos | `GET /games`, `GET /games/:id`, `POST /games`, `DELETE /games/:id` |
 
 ## Rodando sem Docker (opcional)
