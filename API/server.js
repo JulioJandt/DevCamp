@@ -6,7 +6,7 @@ import tournamentRoutes from './src/routes/tournamentRoutes.js';
 import gameRoutes from './src/routes/gameRoutes.js';
 import authRoutes from './src/routes/authRoutes.js';
 import { verificarToken } from './src/middlewares/authMiddleware.js';
-import { pool } from './src/config/db.js';
+import { inicializarBanco } from './src/config/initDb.js';
 
 const app = express();
 const port = process.env.PORT || 3000;
@@ -56,7 +56,6 @@ app.listen(port, () => {
   console.log(`Servidor rodando em http://localhost:${port}`);
 });
 
-// Testa a conexão com o Postgres ao subir o servidor (apenas informativo)
-pool.query('SELECT NOW()')
-  .then(() => console.log('Conectado ao Postgres com sucesso'))
-  .catch((erro) => console.error('Falha ao conectar ao Postgres:', erro.message));
+// Conecta ao Postgres ao subir o servidor e cria as tabelas se o banco estiver vazio
+inicializarBanco()
+  .catch((erro) => console.error('Falha ao conectar ao Postgres:', erro.message || erro.code || erro));
